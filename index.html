@@ -1,162 +1,162 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="Explora, descarga y disfruta los mejores videojuegos digitales con ofertas exclusivas cada semana."
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.TEKHSTORE.com/" />
-    <link rel="alternate" hreflang="es" href="https://www.TEKHSTORE.com/" />
-    <title>TEKHSTORE: Tienda digital de Videojuegos</title>
+<html lang="es" data-theme="light">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-   
-   <style>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description"
+    content="Explora, descarga y disfruta los mejores videojuegos digitales con ofertas exclusivas cada semana." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto+Slab:wght@100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <script type="module" src="js/catalogo.js"></script>
+  <title>TEKHSTORE: Tienda digital de Videojuegos</title>
 
-    body {
-        background-color: rgb(105, 0, 105);
-        color: aliceblue;
+</head>
 
-    }
+<body class="page-layout">
 
-    .juego {
-        color: rgb(0, 255, 110);
-        font-size: 20px;
-        font-style: italic;
-    }
+  <!-- HEADER / NAVBAR -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="/index.html" class="site-logo">
+        <span class="logo__icon">⚙</span>
+        <span class="logo__text">TEKHSTORE<span>.COM</span></span>
+      </a>
 
-    h2 { 
-        color: white; 
-        text-align: center; 
-    }
+      <div class="search-bar">
+        <span class="search-bar__icon">🔍</span>
+        <input id="buscador-juegos" type="search" placeholder="Buscar productos..." class="search-bar__input"
+          aria-label="Buscar videojuegos" />
+      </div>
 
-    link {
-        color: white;
-    }
+      <nav class="site-nav">
+        <div class="nav__links">
+          <a href="/index.html" class="nav__link active">INICIO</a>
+          <a href="/pages/offers.html" class="nav__link">OFERTAS</a>
+          <a href="/pages/recomendations.html" class="nav__link">RECOMENDACIONES</a>
+        </div>
 
-    #header { 
-        background-color: rgb(46, 2, 62); 
-        border: 2px solid white;
-    }
-
-    * {
-        font-family: Arial, sans-serif;
-        margin: 10;
-        padding: 5;
-    }
-
-  </style>
-  </head>
-
-  <body>
-    <header id="header">
-      <h1><span></span>TEKHSTORE.com</h1>
-      <nav>
-        <a href="/index.html" class="link">Inicio</a>
-        <a href="/pages/offers.html" title="Las ofertas de hoy">Ofertas </a>
-        <a
-          href="/pages/recomendations.html"
-          title="Recomendaciones según tus gustos y búsquedas"
-          >Recomendaciones</a
-        >
-        <a
-          href="/pages/profile.html"
-          title="Accede a las configuraciones de tu perfil"
-          >Perfil</a
-        >
-        <a
-          href="https://github.com/hugo24Dff/Proyecto_prog_web"
-          title="Visita nuestro repositorio de GitHub"
-          target="_blank"
-          rel="noopener"
-          >Repositorio GitHub</a
-        >
+        <div class="nav__user-actions">
+          <button class="icon-btn" id="ver-favoritos" type="button" title="Ver favoritos">❤️ <span
+              id="contador-favoritos" class="badge">0</span></button>
+          <button class="icon-btn" id="alternar-tema" type="button" title="Cambiar tema"
+            aria-label="Cambiar tema">🌙</button>
+          <button class="icon-btn" title="Carrito">🛒</button>
+          <a href="/pages/registration.html" class="nav__link">Iniciar Sesión</a>
+          <div class="user-profile">
+            <!--<span class="user-profile__avatar">👤</span>
+            <span class="user-profile__name">chopon7</span> -->
+          </div>
+        </div>
       </nav>
-      <hr />
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section>
-        <h2><strong>JUEGO DE LA SEMANA</strong></h2>
-        <figure>
-          <img
-            src="assets/img/star-wars-battlefront-2.jpg"
-            alt="Star Wars Battlefront 2"
-            width="1400"
-            height=""
-            title="Star Wars Battlefront 2"
-          />
-          <figcaption>Star Wars Battlefront 2</figcaption>
-        </figure>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="site-main">
 
-        <h3>
-          <strong><u>Comprar Ahora</u></strong>
-        </h3>
-      </section>
+    <!-- BANNER HERO -->
+    <section class="hero-banner">
+      <div class="hero-banner__image-container">
+        <img src="assets/img/star-wars-battlefront-2.jpg" alt="Star Wars Battlefront II" class="hero-banner__image" />
+        <div class="hero-banner__overlay">
+          <a href="#" class="hero-banner__btn"><u>COMPRAR YA</u></a>
+        </div>
+      </div>
+    </section>
 
-      <hr />
-
-      <section>
+    <!-- SECCIÓN JUEGOS POPULARES (TAMAÑO RESTAURADO) -->
+    <section class="games">
+      <header class="trending-section__header">
         <h2><strong>Juegos Populares</strong></h2>
-        <figure>
-          <img
-            src="assets/img/rainbow-six-siege.jpg"
-            alt="Rainbow Six Siege"
-            width="300"
-            height="175"
-            loading="lazy"
-            title="Rainbow Six Siege"
-          />
-          <figcaption class="juego">Rainbow Six Siege</figcaption>
-        </figure>
+        <a href="#" class="btn-view-all">Ver todo ></a>
+      </header>
 
-        <figure>
-          <img
-            src="assets/img/kof-xv.webp"
-            alt="The King Of Fighters XV"
-            width="300"
-            height="175"
-            loading="lazy"
-            title="The King Of Fighters XV"
-          />
-          <figcaption class="juego">The King Of Fighters XV</figcaption>
-        </figure>
+      <p class="catalogo-ayuda">Explora el catálogo y guarda tus juegos favoritos.</p>
 
-        <figure>
-          <img
-            src="assets/img/arkham-knight.png"
-            alt="Batman Arkham Knight"
-            width="300"
-            height="175"
-            loading="lazy"
-            title="Batman Arkham Knight"
-          />
-          <figcaption class="juego">Batman Arkham Knight</figcaption>
-        </figure>
+      <section class="alta-videojuego">
 
-        <h3><b>Ver todo</b></h3>
+        <h2>Registrar videojuego</h2>
+
+        <form id="form-videojuego">
+
+          <div class="form-group">
+            <label for="titulo-juego">Título</label>
+            <input type="text" id="titulo-juego" name="titulo" minlength="3" required
+              placeholder="Nombre del videojuego">
+          </div>
+
+          <div class="form-group">
+            <label for="genero-juego">Género</label>
+            <input type="text" id="genero-juego" name="genero" required placeholder="Ej. Acción">
+          </div>
+
+          <div class="form-group">
+            <label for="precio-juego">Precio MXN</label>
+            <input type="number" id="precio-juego" name="precio" min="0.01" step="0.01" required placeholder="499.00">
+          </div>
+
+          <div class="form-group">
+            <label for="descripcion-juego">
+              Descripción
+            </label>
+
+            <textarea id="descripcion-juego" name="descripcion" minlength="10" required
+              placeholder="Descripción del videojuego">
+            </textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="imagen-juego">
+              Ruta o URL de la imagen
+            </label>
+
+            <input type="text" id="imagen-juego" name="imagen" required placeholder="assets/img/juego.jpg">
+          </div>
+
+          <button type="submit" class="btn-registrar">
+            Agregar videojuego
+          </button>
+
+        </form>
+
       </section>
-    </main>
 
-    <footer>
-      <hr />
-      <pre>
-            <strong>Universidad Autónoma de Baja California Sur.</strong>
-            <strong>Departamento Académico de Sistemas Computacionales.</strong>
-            Diseño creado por:
-            Emiliano Angulo Martínez.
-            Hugo Enrique Gómez Famania.
-            Ricardo Álvarez Higuera.
-        </pre>
-    </footer>
-  </body>
+      <div class="catalogo-controles">
+        <label for="filtro-genero">Filtrar por género:</label>
+        <select id="filtro-genero">
+          <option value="todos">Todos</option>
+        </select>
+        <button id="limpiar-filtro" type="button">Mostrar todos</button>
+      </div>
+      <p id="estado-catalogo" class="estado-catalogo" role="status" aria-live="polite">Cargando videojuegos...</p>
+      <div class="catalogo-controles">
+        <button id="reintentar-catalogo" type="button" hidden>
+          Reintentar carga
+        </button>
+      </div>
+      <div id="lista-videojuegos" class="games__list catalogo-grid" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <pre>
+<strong>Universidad Autónoma de Baja California Sur.</strong>
+<strong>Departamento Académico de Sistemas Computacionales.</strong>
+Diseño creado por:
+Emiliano Angulo Martínez.
+Hugo Enrique Gómez Famania.
+Ricardo Álvarez Higuera.
+    </pre>
+  </footer>
+
+</body>
+
 </html>
