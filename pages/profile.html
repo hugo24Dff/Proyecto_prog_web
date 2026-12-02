@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto+Slab:wght@100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/catalogo.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <script type="module" src="../js/perfil.js"></script>
+  <title>Mi Perfil y Pedidos | TEKHSTORE</title>
+</head>
+
+<body class="page-layout">
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-top-row">
+        <a href="../index.html" class="site-logo">
+          <span class="logo__icon" aria-hidden="true">⚙</span>
+          <span class="logo__text">TEKHSTORE<span>.COM</span></span>
+        </a>
+        <button id="btn-menu-movil" class="menu-toggle" type="button" aria-label="Abrir menú de navegación"
+          aria-expanded="false">☰</button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-bar__icon" aria-hidden="true">🔍</span>
+        <input id="buscador-juegos" type="search" placeholder="Buscar productos..." class="search-bar__input"
+          aria-label="Buscar videojuegos" />
+      </div>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <div class="nav__links">
+          <a href="../index.html" class="nav__link">INICIO</a>
+          <a href="offers.html" class="nav__link">OFERTAS</a>
+          <a href="recomendations.html" class="nav__link">RECOMENDACIONES</a>
+          <a href="tables.html" class="nav__link">TABLA</a>
+        </div>
+
+        <div class="nav__user-actions">
+          <button class="icon-btn" id="ver-favoritos" type="button" title="Ver favoritos" aria-label="Ver favoritos">
+            <span aria-hidden="true">❤️</span>
+            <span id="contador-favoritos" class="badge">0</span>
+          </button>
+          <button class="icon-btn" id="alternar-tema" type="button" title="Cambiar tema"
+            aria-label="Cambiar tema">🌙</button>
+          <button class="icon-btn" id="abrir-carrito" type="button" title="Abrir carrito de compras"
+            aria-label="Abrir carrito de compras">
+            <span aria-hidden="true">🛒</span>
+            <span id="contador-carrito" class="badge">0</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="perfil-header">
+      <h1>Mi Perfil y Biblioteca de Pedidos</h1>
+      <a href="../index.html" class="btn-secundario">← Volver a la tienda</a>
+    </div>
+
+    <div id="perfil-bloqueado" class="status-banner status-banner--error" hidden>
+      <p>Debes iniciar sesión para ver tu perfil, actualizar tus datos y consultar tus claves digitales.</p>
+      <p style="margin-top: 12px;">
+        <a href="registration.html" class="btn-primario">Iniciar sesión o crear cuenta</a>
+      </p>
+    </div>
+
+    <div id="perfil-contenido" class="perfil-grid" hidden>
+      <section class="admin-section" aria-labelledby="titulo-mis-datos">
+        <h2 id="titulo-mis-datos" style="margin-bottom: 16px;">Datos de cuenta</h2>
+        <form id="form-perfil" novalidate>
+          <div class="form-group">
+            <label for="perfil-correo">Correo electrónico</label>
+            <input id="perfil-correo" type="email" disabled />
+            <span class="field-hint">El correo es tu identificador de cuenta.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil-nombre">Nombre de usuario</label>
+            <input id="perfil-nombre" name="nombre" type="text" minlength="3" maxlength="80" required />
+            <span id="err-perfil-nombre" class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil-telefono">Teléfono (10 dígitos)</label>
+            <input id="perfil-telefono" name="telefono" type="tel" inputmode="numeric" maxlength="10"
+              placeholder="6120000000" />
+            <span id="err-perfil-telefono" class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil-edad">Edad (18-99)</label>
+            <input id="perfil-edad" name="edad" type="number" inputmode="numeric" min="18" max="99" />
+            <span id="err-perfil-edad" class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil-password">Nueva contraseña (opcional)</label>
+            <input id="perfil-password" name="password" type="password" minlength="8" maxlength="72"
+              placeholder="Déjala vacía para conservar la actual" />
+            <span class="field-hint">Mínimo 8 caracteres si deseas cambiarla.</span>
+            <span id="err-perfil-password" class="error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn-primario" style="width: 100%;">Guardar cambios</button>
+          <p id="estado-perfil" role="status" aria-live="polite" style="margin-top: 10px;"></p>
+        </form>
+      </section>
+
+      <section class="admin-section" aria-labelledby="titulo-mis-pedidos">
+        <h2 id="titulo-mis-pedidos" style="margin-bottom: 16px;">Historial de Pedidos y Claves Digitales</h2>
+        <p id="estado-pedidos" class="estado-catalogo" role="status" aria-live="polite">Cargando pedidos...</p>
+        <div id="lista-mis-pedidos"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p><strong>Universidad Autónoma de Baja California Sur.</strong></p>
+      <p><strong>Departamento Académico de Sistemas Computacionales.</strong></p>
+      <p>Diseño creado por: Emiliano Angulo Martínez, Hugo Enrique Gómez Famania, Ricardo Álvarez Higuera.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

@@ -4,157 +4,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="description"
-    content="Explora, descarga y disfruta los mejores videojuegos digitales con ofertas exclusivas cada semana." />
+    content="Explora, compra y disfruta los mejores videojuegos digitales con ofertas exclusivas cada semana en TEKHSTORE." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto+Slab:wght@100..900&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/catalogo.css">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/catalogo.css" />
+  <link rel="stylesheet" href="css/pages.css" />
   <script type="module" src="js/catalogo.js"></script>
   <title>TEKHSTORE: Tienda digital de Videojuegos</title>
-
 </head>
 
 <body class="page-layout">
 
-  <!-- HEADER / NAVBAR -->
   <header class="site-header">
     <div class="header-container">
-      <a href="/index.html" class="site-logo">
-        <span class="logo__icon">⚙</span>
-        <span class="logo__text">TEKHSTORE<span>.COM</span></span>
-      </a>
-
-      <div class="search-bar">
-        <span class="search-bar__icon">🔍</span>
-        <input id="buscador-juegos" type="search" placeholder="Buscar productos..." class="search-bar__input"
-          aria-label="Buscar videojuegos" />
+      <div class="header-top-row">
+        <a href="index.html" class="site-logo">
+          <span class="logo__icon" aria-hidden="true">⚙</span>
+          <span class="logo__text">TEKHSTORE<span>.COM</span></span>
+        </a>
+        <button id="btn-menu-movil" class="menu-toggle" type="button" aria-label="Abrir menú de navegación"
+          aria-expanded="false">☰</button>
       </div>
 
-      <nav class="site-nav">
+      <div class="search-bar">
+        <span class="search-bar__icon" aria-hidden="true">🔍</span>
+        <input id="buscador-juegos" type="search" placeholder="Buscar videojuegos, género o estudio..."
+          class="search-bar__input" aria-label="Buscar videojuegos" />
+      </div>
+
+      <nav class="site-nav" aria-label="Navegación principal">
         <div class="nav__links">
-          <a href="/index.html" class="nav__link active">INICIO</a>
-          <a href="/pages/offers.html" class="nav__link">OFERTAS</a>
-          <a href="/pages/recomendations.html" class="nav__link">RECOMENDACIONES</a>
+          <a href="index.html" class="nav__link nav__link--active">INICIO</a>
+          <a href="pages/offers.html" class="nav__link">OFERTAS</a>
+          <a href="pages/recomendations.html" class="nav__link">RECOMENDACIONES</a>
+          <a href="pages/tables.html" class="nav__link">TABLA</a>
         </div>
 
         <div class="nav__user-actions">
-          <button class="icon-btn" id="ver-favoritos" type="button" title="Ver favoritos">❤️ <span
-              id="contador-favoritos" class="badge">0</span></button>
+          <button class="icon-btn" id="ver-favoritos" type="button" title="Filtrar favoritos"
+            aria-label="Filtrar favoritos" aria-pressed="false">
+            <span aria-hidden="true">❤️</span>
+            <span id="contador-favoritos" class="badge">0</span>
+          </button>
           <button class="icon-btn" id="alternar-tema" type="button" title="Cambiar tema"
             aria-label="Cambiar tema">🌙</button>
-          <button class="icon-btn" title="Carrito">🛒</button>
-          <a href="/pages/registration.html" class="nav__link">Iniciar Sesión</a>
-          <div class="user-profile">
-            <!--<span class="user-profile__avatar">👤</span>
-            <span class="user-profile__name">chopon7</span> -->
-          </div>
+          <button class="icon-btn" id="abrir-carrito" type="button" title="Abrir carrito de compras"
+            aria-label="Abrir carrito de compras">
+            <span aria-hidden="true">🛒</span>
+            <span id="contador-carrito" class="badge">0</span>
+          </button>
         </div>
       </nav>
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <main class="site-main">
 
-    <!-- BANNER HERO -->
-    <section class="hero-banner">
+    <section class="hero-banner" aria-label="Videojuego destacado">
       <div class="hero-banner__image-container">
         <img src="assets/img/star-wars-battlefront-2.jpg" alt="Star Wars Battlefront II" class="hero-banner__image" />
         <div class="hero-banner__overlay">
-          <a href="#" class="hero-banner__btn"><u>COMPRAR YA</u></a>
+          <a href="pages/detalle.html?id=4" class="hero-banner__btn">COMPRAR YA</a>
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN JUEGOS POPULARES (TAMAÑO RESTAURADO) -->
-    <section class="games">
+    <section class="games" aria-labelledby="titulo-juegos-populares">
       <header class="trending-section__header">
-        <h2><strong>Juegos Populares</strong></h2>
-        <a href="#" class="btn-view-all">Ver todo ></a>
+        <h2 id="titulo-juegos-populares"><strong>Juegos Populares</strong></h2>
+        <a href="pages/tables.html" class="btn-view-all">Ver tabla completa &gt;</a>
       </header>
 
-      <p class="catalogo-ayuda">Explora el catálogo y guarda tus juegos favoritos.</p>
-
-      <section class="alta-videojuego">
-
-        <h2>Registrar videojuego</h2>
-
-        <form id="form-videojuego">
-
-          <div class="form-group">
-            <label for="titulo-juego">Título</label>
-            <input type="text" id="titulo-juego" name="titulo" minlength="3" required
-              placeholder="Nombre del videojuego">
-          </div>
-
-          <div class="form-group">
-            <label for="genero-juego">Género</label>
-            <input type="text" id="genero-juego" name="genero" required placeholder="Ej. Acción">
-          </div>
-
-          <div class="form-group">
-            <label for="precio-juego">Precio MXN</label>
-            <input type="number" id="precio-juego" name="precio" min="0.01" step="0.01" required placeholder="499.00">
-          </div>
-
-          <div class="form-group">
-            <label for="descripcion-juego">
-              Descripción
-            </label>
-
-            <textarea id="descripcion-juego" name="descripcion" minlength="10" required
-              placeholder="Descripción del videojuego">
-            </textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="imagen-juego">
-              Ruta o URL de la imagen
-            </label>
-
-            <input type="text" id="imagen-juego" name="imagen" required placeholder="assets/img/juego.jpg">
-          </div>
-
-          <button type="submit" class="btn-registrar">
-            Agregar videojuego
-          </button>
-
-        </form>
-
-      </section>
+      <p class="catalogo-ayuda">Explora el catálogo digital, revisa los detalles de cada título, guarda tus favoritos o agrega al carrito.</p>
 
       <div class="catalogo-controles">
-        <label for="filtro-genero">Filtrar por género:</label>
+        <label for="filtro-genero">Género:</label>
         <select id="filtro-genero">
-          <option value="todos">Todos</option>
+          <option value="todos">Todos los géneros</option>
         </select>
+
+        <label for="orden-catalogo">Ordenar:</label>
+        <select id="orden-catalogo">
+          <option value="destacados">Destacados</option>
+          <option value="precio_asc">Precio: menor a mayor</option>
+          <option value="precio_desc">Precio: mayor a menor</option>
+          <option value="titulo_asc">Nombre (A-Z)</option>
+        </select>
+
+        <button id="filtrar-ofertas" type="button" aria-pressed="false">🔥 Solo ofertas</button>
         <button id="limpiar-filtro" type="button">Mostrar todos</button>
       </div>
+
       <p id="estado-catalogo" class="estado-catalogo" role="status" aria-live="polite">Cargando videojuegos...</p>
+
       <div class="catalogo-controles">
-        <button id="reintentar-catalogo" type="button" hidden>
-          Reintentar carga
-        </button>
+        <button id="reintentar-catalogo" type="button" hidden>Reintentar carga</button>
       </div>
+
       <div id="lista-videojuegos" class="games__list catalogo-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="noticias-section" aria-labelledby="titulo-noticias">
+      <header class="trending-section__header">
+        <h2 id="titulo-noticias"><strong>Noticias y Novedades</strong></h2>
+        <a href="pages/recomendations.html" class="btn-view-all">Ver todas &gt;</a>
+      </header>
+      <p id="estado-noticias" class="estado-catalogo" role="status" aria-live="polite"></p>
+      <div id="lista-noticias" class="noticias-grid"></div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
   <footer class="site-footer">
-    <pre>
-<strong>Universidad Autónoma de Baja California Sur.</strong>
-<strong>Departamento Académico de Sistemas Computacionales.</strong>
-Diseño creado por:
-Emiliano Angulo Martínez.
-Hugo Enrique Gómez Famania.
-Ricardo Álvarez Higuera.
-    </pre>
+    <div class="site-footer__inner">
+      <p><strong>Universidad Autónoma de Baja California Sur.</strong></p>
+      <p><strong>Departamento Académico de Sistemas Computacionales.</strong></p>
+      <p>Diseño creado por: Emiliano Angulo Martínez, Hugo Enrique Gómez Famania, Ricardo Álvarez Higuera.</p>
+    </div>
   </footer>
 
 </body>

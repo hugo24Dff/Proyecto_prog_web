@@ -1,3 +1,17 @@
+@font-face {
+  font-family: "Orbitron";
+  src: url("../assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto Slab";
+  src: url("../assets/fonts/Roboto_Slab/RobotoSlab-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -602,25 +616,76 @@ img {
   border-color: var(--accent-color);
 }
 
-.error {
-    display: block;
-    color: #d62828;
-    font-size: 0.9rem;
-    margin-top: 4px;
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  border: var(--border-width) solid var(--secondary-color);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  cursor: pointer;
 }
 
-.error:empty {
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+@media (max-width: 767px) {
+  .site-nav {
     display: none;
+  }
+
+  .site-nav.menu-abierto {
+    display: flex;
+  }
+
+  .nav__link {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
-input:focus {
-    outline: 2px solid #6c63ff;
-    outline-offset: 2px;
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .header-top-row {
+    width: auto;
+  }
 }
 
-#mensaje-exito {
-    color: #218838;
-    font-weight: bold;
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .error {
+  color: #b00020;
+}
+
+[data-theme="light"] #mensaje-exito {
+  color: #146c2e;
 }
 
 

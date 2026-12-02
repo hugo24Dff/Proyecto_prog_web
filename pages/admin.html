@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto+Slab:wght@100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/catalogo.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <script type="module" src="../js/admin.js"></script>
+  <title>Panel de Administrador | TEKHSTORE</title>
+</head>
+
+<body class="page-layout">
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-top-row">
+        <a href="../index.html" class="site-logo">
+          <span class="logo__icon" aria-hidden="true">⚙</span>
+          <span class="logo__text">TEKHSTORE<span>.COM</span></span>
+        </a>
+        <button id="btn-menu-movil" class="menu-toggle" type="button" aria-label="Abrir menú de navegación"
+          aria-expanded="false">☰</button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-bar__icon" aria-hidden="true">🔍</span>
+        <input id="buscador-juegos" type="search" placeholder="Buscar productos..." class="search-bar__input"
+          aria-label="Buscar videojuegos" />
+      </div>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <div class="nav__links">
+          <a href="../index.html" class="nav__link">INICIO</a>
+          <a href="offers.html" class="nav__link">OFERTAS</a>
+          <a href="recomendations.html" class="nav__link">RECOMENDACIONES</a>
+          <a href="tables.html" class="nav__link">TABLA</a>
+        </div>
+
+        <div class="nav__user-actions">
+          <button class="icon-btn" id="ver-favoritos" type="button" title="Ver favoritos" aria-label="Ver favoritos">
+            <span aria-hidden="true">❤️</span>
+            <span id="contador-favoritos" class="badge">0</span>
+          </button>
+          <button class="icon-btn" id="alternar-tema" type="button" title="Cambiar tema"
+            aria-label="Cambiar tema">🌙</button>
+          <button class="icon-btn" id="abrir-carrito" type="button" title="Abrir carrito de compras"
+            aria-label="Abrir carrito de compras">
+            <span aria-hidden="true">🛒</span>
+            <span id="contador-carrito" class="badge">0</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="admin-header">
+      <h1>Panel de Administración</h1>
+      <a href="../index.html" class="btn-secundario">← Volver a la tienda</a>
+    </div>
+
+    <div id="admin-bloqueado" class="status-banner status-banner--error" hidden>
+      <p id="admin-bloqueado-msg">Acceso restringido. Inicia sesión con una cuenta de administrador para gestionar el catálogo, noticias, usuarios y pedidos.</p>
+      <p style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="registration.html?redirect=admin.html" class="btn-primario">Iniciar sesión como administrador</a>
+        <a href="../index.html" class="btn-secundario">Ir al catálogo público</a>
+      </p>
+    </div>
+
+    <div id="admin-contenido" hidden>
+      <!-- RESUMEN (VISTA SQL vista_resumen_admin) -->
+      <section aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen" class="sr-only">Resumen general</h2>
+        <div id="admin-stats" class="stats-grid"></div>
+      </section>
+
+      <!-- PESTAÑAS DEL PANEL -->
+      <div class="admin-tabs" role="tablist" aria-label="Módulos de administración">
+        <button type="button" class="admin-tab" role="tab" aria-selected="true" data-tab="juegos">🎮 Videojuegos</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="noticias">📰 Noticias</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="usuarios">👥 Usuarios</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="pedidos">📦 Pedidos</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="bitacora">📜 Bitácora (Triggers)</button>
+      </div>
+
+      <!-- TAB VIDEOJUEGOS -->
+      <section id="tab-juegos" class="admin-section" role="tabpanel">
+        <h2 id="form-juego-titulo" style="margin-bottom: 16px;">Registrar videojuego</h2>
+
+        <form id="admin-form-juego" novalidate>
+          <input type="hidden" id="juego-id" name="id" />
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label for="juego-titulo">Título *</label>
+              <input id="juego-titulo" name="titulo" type="text" minlength="3" maxlength="150" required
+                placeholder="Ej. Halo Infinite" />
+            </div>
+            <div class="form-group">
+              <label for="juego-genero">Género *</label>
+              <input id="juego-genero" name="genero" type="text" maxlength="80" required placeholder="Ej. Acción" />
+            </div>
+            <div class="form-group">
+              <label for="juego-plataforma">Plataforma *</label>
+              <input id="juego-plataforma" name="plataforma" type="text" maxlength="80" required
+                value="PC / Steam" />
+            </div>
+            <div class="form-group">
+              <label for="juego-dev">Desarrollador *</label>
+              <input id="juego-dev" name="desarrollador" type="text" maxlength="120" required
+                placeholder="Ej. 343 Industries" />
+            </div>
+            <div class="form-group">
+              <label for="juego-precio">Precio MXN *</label>
+              <input id="juego-precio" name="precio" type="number" inputmode="decimal" min="0" step="0.01" required
+                placeholder="499.00" />
+            </div>
+            <div class="form-group">
+              <label for="juego-descuento">Descuento (%) 0-90</label>
+              <input id="juego-descuento" name="descuento" type="number" inputmode="numeric" min="0" max="90"
+                value="0" />
+            </div>
+            <div class="form-group">
+              <label for="juego-stock">Stock disponible *</label>
+              <input id="juego-stock" name="stock" type="number" inputmode="numeric" min="0" max="100000" value="25"
+                required />
+            </div>
+            <div class="form-group">
+              <label for="juego-fecha">Fecha de lanzamiento</label>
+              <input id="juego-fecha" name="fecha_lanzamiento" type="date" />
+            </div>
+            <div class="form-group full-width">
+              <label for="juego-imagen">Ruta o URL de la imagen *</label>
+              <input id="juego-imagen" name="imagen" type="text" maxlength="500" required
+                placeholder="assets/img/minecraft.jpg o https://..." />
+              <span class="field-hint">Imágenes locales disponibles: assets/img/elden-ring.jpg, minecraft.jpg, kof-xv.webp, arkham-knight.png, rainbow-six-siege.jpg, star-wars-battlefront-2.jpg</span>
+            </div>
+            <div class="form-group full-width">
+              <label for="juego-descripcion">Descripción *</label>
+              <textarea id="juego-descripcion" name="descripcion" minlength="10" required
+                placeholder="Describe la historia, modo de juego y características..."></textarea>
+            </div>
+            <div class="form-terms full-width">
+              <input id="juego-destacado" name="destacado" type="checkbox" />
+              <label for="juego-destacado">Mostrar en Recomendaciones Destacadas</label>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button id="btn-guardar-juego" type="submit" class="btn-primario">Guardar videojuego</button>
+            <button id="btn-cancelar-juego" type="button" class="btn-secundario" hidden>Cancelar edición</button>
+          </div>
+          <p id="estado-form-juego" class="error" aria-live="polite" style="margin-top: 10px;"></p>
+        </form>
+
+        <hr style="margin: 24px 0; border-color: var(--secondary-color);" />
+
+        <h3 style="font-family: var(--font-heading); margin-bottom: 12px;">Promoción masiva por género (Stored Procedure)</h3>
+        <form id="form-descuento-genero" class="catalogo-controles" novalidate>
+          <label for="promo-genero">Género:</label>
+          <input id="promo-genero" name="genero" type="text" placeholder="Ej. Acción" required
+            style="padding: 8px 12px; border-radius: var(--border-radius-md); border: 1px solid var(--secondary-color); background: var(--background-color); color: var(--text-color);" />
+          <label for="promo-descuento">Descuento (%):</label>
+          <input id="promo-descuento" name="descuento" type="number" min="0" max="90" value="15" required
+            style="width: 90px; padding: 8px 12px; border-radius: var(--border-radius-md); border: 1px solid var(--secondary-color); background: var(--background-color); color: var(--text-color);" />
+          <button type="submit" class="btn-secundario">Aplicar descuento</button>
+        </form>
+
+        <h3 style="font-family: var(--font-heading); margin: 20px 0 12px;">Catálogo registrado</h3>
+        <div class="tabla-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Género</th>
+                <th>Precio</th>
+                <th>Desc.</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tabla-juegos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB NOTICIAS -->
+      <section id="tab-noticias" class="admin-section" role="tabpanel" hidden>
+        <h2 id="form-noticia-titulo" style="margin-bottom: 16px;">Publicar noticia o novedad</h2>
+
+        <form id="admin-form-noticia" novalidate>
+          <input type="hidden" id="noticia-id" name="id" />
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label for="noticia-titulo">Título *</label>
+              <input id="noticia-titulo" name="titulo" type="text" minlength="5" maxlength="180" required />
+            </div>
+            <div class="form-group">
+              <label for="noticia-categoria">Categoría *</label>
+              <input id="noticia-categoria" name="categoria" type="text" maxlength="60" value="Lanzamiento" required />
+            </div>
+            <div class="form-group">
+              <label for="noticia-juego">Videojuego relacionado</label>
+              <select id="noticia-juego" name="videojuego_id">
+                <option value="">Ninguno</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="noticia-imagen">Imagen *</label>
+              <input id="noticia-imagen" name="imagen" type="text" value="assets/img/star-wars-battlefront-2.jpg"
+                required />
+            </div>
+            <div class="form-group full-width">
+              <label for="noticia-resumen">Resumen corto *</label>
+              <input id="noticia-resumen" name="resumen" type="text" minlength="10" maxlength="350" required />
+            </div>
+            <div class="form-group full-width">
+              <label for="noticia-contenido">Contenido completo *</label>
+              <textarea id="noticia-contenido" name="contenido" minlength="15" required></textarea>
+            </div>
+            <div class="form-terms full-width">
+              <input id="noticia-publicado" name="publicado" type="checkbox" checked />
+              <label for="noticia-publicado">Publicada en el sitio</label>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button id="btn-guardar-noticia" type="submit" class="btn-primario">Guardar noticia</button>
+            <button id="btn-cancelar-noticia" type="button" class="btn-secundario" hidden>Cancelar edición</button>
+          </div>
+          <p id="estado-form-noticia" class="error" aria-live="polite" style="margin-top: 10px;"></p>
+        </form>
+
+        <h3 style="font-family: var(--font-heading); margin: 20px 0 12px;">Noticias registradas</h3>
+        <div class="tabla-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Categoría</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tabla-noticias"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB USUARIOS -->
+      <section id="tab-usuarios" class="admin-section" role="tabpanel" hidden>
+        <h2 style="margin-bottom: 16px;">Gestión de Usuarios</h2>
+        <p class="catalogo-ayuda">Administra roles y estado de las cuentas registradas (las contraseñas se almacenan cifradas con bcrypt).</p>
+        <div class="tabla-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Pedidos</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tabla-usuarios"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB PEDIDOS -->
+      <section id="tab-pedidos" class="admin-section" role="tabpanel" hidden>
+        <h2 style="margin-bottom: 16px;">Pedidos Realizados</h2>
+        <div class="tabla-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Método / Ref.</th>
+                <th>Total</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Actualizar</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tabla-pedidos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB BITÁCORA -->
+      <section id="tab-bitacora" class="admin-section" role="tabpanel" hidden>
+        <h2 style="margin-bottom: 16px;">Bitácora Automática de Videojuegos (SQL Triggers)</h2>
+        <p class="catalogo-ayuda">Cada alta, actualización o eliminación sobre la tabla <code>videojuegos</code> queda registrada automáticamente en <code>bitacora_videojuegos</code>.</p>
+        <div class="tabla-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Acción</th>
+                <th>Juego ID</th>
+                <th>Detalle</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tabla-bitacora"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p><strong>Universidad Autónoma de Baja California Sur.</strong></p>
+      <p><strong>Departamento Académico de Sistemas Computacionales.</strong></p>
+      <p>Diseño creado por: Emiliano Angulo Martínez, Hugo Enrique Gómez Famania, Ricardo Álvarez Higuera.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

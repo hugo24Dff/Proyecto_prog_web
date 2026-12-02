@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto+Slab:wght@100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/catalogo.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <script type="module" src="../js/detalle.js"></script>
+  <title>Detalle del Videojuego | TEKHSTORE</title>
+</head>
+
+<body class="page-layout">
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-top-row">
+        <a href="../index.html" class="site-logo">
+          <span class="logo__icon" aria-hidden="true">⚙</span>
+          <span class="logo__text">TEKHSTORE<span>.COM</span></span>
+        </a>
+        <button id="btn-menu-movil" class="menu-toggle" type="button" aria-label="Abrir menú de navegación"
+          aria-expanded="false">☰</button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-bar__icon" aria-hidden="true">🔍</span>
+        <input id="buscador-juegos" type="search" placeholder="Buscar productos..." class="search-bar__input"
+          aria-label="Buscar videojuegos" />
+      </div>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <div class="nav__links">
+          <a href="../index.html" class="nav__link">INICIO</a>
+          <a href="offers.html" class="nav__link">OFERTAS</a>
+          <a href="recomendations.html" class="nav__link">RECOMENDACIONES</a>
+          <a href="tables.html" class="nav__link">TABLA</a>
+        </div>
+
+        <div class="nav__user-actions">
+          <button class="icon-btn" id="ver-favoritos" type="button" title="Ver favoritos" aria-label="Ver favoritos">
+            <span aria-hidden="true">❤️</span>
+            <span id="contador-favoritos" class="badge">0</span>
+          </button>
+          <button class="icon-btn" id="alternar-tema" type="button" title="Cambiar tema"
+            aria-label="Cambiar tema">🌙</button>
+          <button class="icon-btn" id="abrir-carrito" type="button" title="Abrir carrito de compras"
+            aria-label="Abrir carrito de compras">
+            <span aria-hidden="true">🛒</span>
+            <span id="contador-carrito" class="badge">0</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+      <a href="../index.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span id="breadcrumb-titulo">Detalle del videojuego</span>
+    </nav>
+
+    <p id="estado-detalle" class="estado-catalogo" role="status" aria-live="polite"></p>
+    <div id="detalle-contenedor"></div>
+
+    <section id="seccion-relacionados" class="noticias-section" hidden aria-labelledby="titulo-relacionados">
+      <header class="trending-section__header">
+        <h2 id="titulo-relacionados"><strong>Videojuegos del mismo género</strong></h2>
+      </header>
+      <div id="juegos-relacionados" class="games__list catalogo-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p><strong>Universidad Autónoma de Baja California Sur.</strong></p>
+      <p><strong>Departamento Académico de Sistemas Computacionales.</strong></p>
+      <p>Diseño creado por: Emiliano Angulo Martínez, Hugo Enrique Gómez Famania, Ricardo Álvarez Higuera.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto+Slab:wght@100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/catalogo.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <script type="module" src="../js/tabla.js"></script>
+  <title>Tabla Comparativa del Catálogo | TEKHSTORE</title>
+</head>
+
+<body class="page-layout">
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-top-row">
+        <a href="../index.html" class="site-logo">
+          <span class="logo__icon" aria-hidden="true">⚙</span>
+          <span class="logo__text">TEKHSTORE<span>.COM</span></span>
+        </a>
+        <button id="btn-menu-movil" class="menu-toggle" type="button" aria-label="Abrir menú de navegación"
+          aria-expanded="false">☰</button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-bar__icon" aria-hidden="true">🔍</span>
+        <input id="buscador-juegos" type="search" placeholder="Buscar productos..." class="search-bar__input"
+          aria-label="Buscar videojuegos" />
+      </div>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <div class="nav__links">
+          <a href="../index.html" class="nav__link">INICIO</a>
+          <a href="offers.html" class="nav__link">OFERTAS</a>
+          <a href="recomendations.html" class="nav__link">RECOMENDACIONES</a>
+          <a href="tables.html" class="nav__link nav__link--active">TABLA</a>
+        </div>
+
+        <div class="nav__user-actions">
+          <button class="icon-btn" id="ver-favoritos" type="button" title="Ver favoritos" aria-label="Ver favoritos">
+            <span aria-hidden="true">❤️</span>
+            <span id="contador-favoritos" class="badge">0</span>
+          </button>
+          <button class="icon-btn" id="alternar-tema" type="button" title="Cambiar tema"
+            aria-label="Cambiar tema">🌙</button>
+          <button class="icon-btn" id="abrir-carrito" type="button" title="Abrir carrito de compras"
+            aria-label="Abrir carrito de compras">
+            <span aria-hidden="true">🛒</span>
+            <span id="contador-carrito" class="badge">0</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="admin-section" aria-labelledby="titulo-tabla">
+      <header class="trending-section__header">
+        <h2 id="titulo-tabla"><strong>Comparativa de Catálogo</strong></h2>
+        <a href="../index.html" class="btn-view-all">&lt; Vista en tarjetas</a>
+      </header>
+
+      <div class="catalogo-controles">
+        <label for="filtro-tabla">Filtrar tabla:</label>
+        <input id="filtro-tabla" type="search" placeholder="Título, género o plataforma..."
+          style="padding: 8px 12px; border-radius: var(--border-radius-md); border: 1px solid var(--secondary-color); background: var(--background-color); color: var(--text-color); font: inherit; min-width: 240px;" />
+      </div>
+
+      <p id="estado-tabla" class="estado-catalogo" role="status" aria-live="polite"></p>
+
+      <div class="tabla-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Videojuego</th>
+              <th>Género</th>
+              <th>Plataforma</th>
+              <th>Precio</th>
+              <th>Descuento</th>
+              <th>Stock</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-catalogo-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p><strong>Universidad Autónoma de Baja California Sur.</strong></p>
+      <p><strong>Departamento Académico de Sistemas Computacionales.</strong></p>
+      <p>Diseño creado por: Emiliano Angulo Martínez, Hugo Enrique Gómez Famania, Ricardo Álvarez Higuera.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
