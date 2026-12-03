@@ -1,9 +1,10 @@
-
 <?php
 
 return [
     'host' => 'localhost',
-    'db'   => 'tekhstore_db',
-    'user' => 'user',
+    'port' => 3306,
+    'db'   => 'database_db',
+    'user' => 'root',
     'pass' => 'password',
+    'encryption_key' => 'clave_aes',
 ];
