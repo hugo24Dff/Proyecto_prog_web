@@ -226,7 +226,6 @@ try {
 
     error_log($e->getMessage());
 
-    responder([
-        'error' => 'Error interno del servidor'
-    ], 500);
+ 
+    responder(['error' => $e->getMessage()], 500);
 }

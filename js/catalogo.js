@@ -1,348 +1,212 @@
-import Swal from 'sweetalert2';
-import { obtenerVideojuegos } from './api.js';
-
-const CLAVE_FAVORITOS = 'tekhstore_favoritos';
-const CLAVE_TEMA = 'tekhstore_tema';
+import { obtenerNoticias, obtenerVideojuegos, resolverRuta, urlPagina } from './api.js';
+import { crearTarjetaVideojuego } from './cards.js';
+import { inicializarLayout, obtenerFavoritos } from './layout.js';
+import { formatearFecha } from './ui.js';
 
 const contenedor = document.getElementById('lista-videojuegos');
 const estado = document.getElementById('estado-catalogo');
 const buscador = document.getElementById('buscador-juegos');
 const filtroGenero = document.getElementById('filtro-genero');
+const ordenCatalogo = document.getElementById('orden-catalogo');
+const botonOfertas = document.getElementById('filtrar-ofertas');
 const botonFavoritos = document.getElementById('ver-favoritos');
-const contadorFavoritos = document.getElementById('contador-favoritos');
-const botonTema = document.getElementById('alternar-tema');
 const botonLimpiar = document.getElementById('limpiar-filtro');
 const botonReintentar = document.getElementById('reintentar-catalogo');
-const controlesCatalogo = [buscador, filtroGenero, botonFavoritos, botonLimpiar];
+const listaNoticias = document.getElementById('lista-noticias');
+const estadoNoticias = document.getElementById('estado-noticias');
 
 let videojuegos = [];
 let soloFavoritos = false;
+let soloOfertas = false;
 
-function leerJSON(clave, valorInicial) {
-  try {
-    const guardado = localStorage.getItem(clave);
-    return guardado ? JSON.parse(guardado) : valorInicial;
-  } catch (error) {
-    console.warn(`No se pudo leer ${clave} de localStorage:`, error);
-    return valorInicial;
-  }
-}
-
-function obtenerFavoritos() {
-  const favoritos = leerJSON(CLAVE_FAVORITOS, []);
-  return Array.isArray(favoritos) ? favoritos : [];
-}
-
-function guardarFavoritos(favoritos) {
-  localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(favoritos));
-  actualizarContador(favoritos);
-}
-
-function actualizarContador(favoritos) {
-  contadorFavoritos.textContent = favoritos.length;
-}
-
-function actualizarBotonFavorito(boton, seleccionado) {
-  boton.textContent = seleccionado ? '❤️ Quitar de favoritos' : '🤍 Agregar a favoritos';
-  boton.setAttribute('aria-pressed', String(seleccionado));
-}
-
-async function alternarFavorito(juego, boton) {
-  const quitar = obtenerFavoritos().includes(juego.id);
-
-  if (quitar) {
-    const confirmacion = await Swal.fire({
-      icon: 'question',
-      titleText: `¿Quitar ${juego.titulo} de favoritos?`,
-      showCancelButton: true,
-      confirmButtonText: 'Quitar',
-      cancelButtonText: 'Cancelar',
-      focusCancel: true
-    });
-    if (!confirmacion.isConfirmed) return;
-  }
-
-  try {
-    const favoritos = obtenerFavoritos();
-    const nuevos = quitar
-      ? favoritos.filter(id => id !== juego.id)
-      : [...new Set([...favoritos, juego.id])];
-    guardarFavoritos(nuevos);
-  } catch (error) {
-    console.warn('No se pudieron guardar los favoritos:', error);
-    await Swal.fire({
-      icon: 'error',
-      title: 'No se guardaron los favoritos',
-      text: 'Comprueba que tu navegador permita el almacenamiento local.'
-    });
-    return;
-  }
-
-  if (soloFavoritos && quitar) {
-    renderizarCatalogo();
-    botonFavoritos.focus();
+function aplicarOrden(lista) {
+  const orden = ordenCatalogo?.value || 'destacados';
+  const copia = [...lista];
+  if (orden === 'precio_asc') {
+    copia.sort((a, b) => a.precio_final - b.precio_final);
+  } else if (orden === 'precio_desc') {
+    copia.sort((a, b) => b.precio_final - a.precio_final);
+  } else if (orden === 'titulo_asc') {
+    copia.sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
   } else {
-    actualizarBotonFavorito(boton, !quitar);
+    copia.sort((a, b) => Number(b.destacado) - Number(a.destacado) || a.id - b.id);
   }
-
-  await Swal.fire({
-    toast: true,
-    position: 'top-end',
-    icon: 'success',
-    title: quitar ? 'Eliminado de favoritos' : 'Agregado a favoritos',
-    showConfirmButton: false,
-    timer: 1600
-  });
-}
-
-function crearTarjeta(juego, esFavorito) {
-  const tarjeta = document.createElement('article');
-  tarjeta.className = 'game-card catalogo-card';
-
-  const imagen = document.createElement('img');
-  imagen.className = 'game-card__image';
-  imagen.src = `${import.meta.env.BASE_URL}${juego.imagen}`;
-  imagen.alt = juego.titulo;
-  imagen.loading = 'lazy';
-  imagen.onerror = () => { imagen.alt = `Imagen no disponible: ${juego.titulo}`; };
-
-  const contenido = document.createElement('div');
-  contenido.className = 'catalogo-card__contenido';
-  const titulo = document.createElement('h3');
-  titulo.textContent = juego.titulo;
-  const genero = document.createElement('p');
-  genero.textContent = `Género: ${juego.genero}`;
-  const descripcion = document.createElement('p');
-  descripcion.textContent = juego.descripcion;
-  const precio = document.createElement('strong');
-  precio.textContent = `$${juego.precio.toFixed(2)} MXN`;
-  const favorito = document.createElement('button');
-  favorito.type = 'button';
-  favorito.className = 'btn-favorito';
-  actualizarBotonFavorito(favorito, esFavorito);
-  favorito.addEventListener('click', () => alternarFavorito(juego, favorito));
-
-  contenido.append(titulo, genero, descripcion, precio, favorito);
-  tarjeta.append(imagen, contenido);
-  return tarjeta;
+  return copia;
 }
 
 function renderizarCatalogo() {
-  const texto = buscador.value.trim().toLocaleLowerCase('es');
-  const generoSeleccionado = filtroGenero.value;
+  const texto = (buscador?.value || '').trim().toLocaleLowerCase('es');
+  const generoSeleccionado = filtroGenero?.value || 'todos';
   const favoritos = obtenerFavoritos();
-  const filtrados = videojuegos.filter(juego => {
-    const coincideTexto = juego.titulo.toLocaleLowerCase('es').includes(texto);
+
+  const filtrados = videojuegos.filter((juego) => {
+    const coincideTexto =
+      juego.titulo.toLocaleLowerCase('es').includes(texto) ||
+      juego.genero.toLocaleLowerCase('es').includes(texto) ||
+      (juego.desarrollador || '').toLocaleLowerCase('es').includes(texto);
     const coincideGenero = generoSeleccionado === 'todos' || juego.genero === generoSeleccionado;
     const coincideFavorito = !soloFavoritos || favoritos.includes(juego.id);
-    return coincideTexto && coincideGenero && coincideFavorito;
+    const coincideOferta = !soloOfertas || juego.descuento > 0;
+    return coincideTexto && coincideGenero && coincideFavorito && coincideOferta;
   });
 
+  const ordenados = aplicarOrden(filtrados);
   contenedor.replaceChildren();
-  if (filtrados.length === 0) {
+
+  if (ordenados.length === 0) {
     if (videojuegos.length === 0) {
-      estado.textContent = 'El catálogo está vacío.';
+      estado.textContent = 'El catálogo está vacío en este momento.';
     } else if (soloFavoritos && favoritos.length === 0) {
-      estado.textContent = 'Todavía no tienes videojuegos favoritos.';
+      estado.textContent = 'Todavía no tienes videojuegos guardados en favoritos.';
     } else {
-      estado.textContent = 'No se encontraron videojuegos con esos filtros.';
+      estado.textContent = 'No se encontraron videojuegos con los filtros seleccionados.';
     }
     return;
   }
-  estado.textContent = filtrados.length === 1
+
+  estado.textContent = ordenados.length === 1
     ? '1 videojuego encontrado.'
-    : `${filtrados.length} videojuegos encontrados.`;
-  contenedor.append(...filtrados.map(juego => crearTarjeta(juego, favoritos.includes(juego.id))));
+    : `${ordenados.length} videojuegos encontrados.`;
+
+  contenedor.append(
+    ...ordenados.map((juego) =>
+      crearTarjetaVideojuego(juego, {
+        alCambiarFavorito: (seleccionado) => {
+          if (soloFavoritos && !seleccionado) {
+            renderizarCatalogo();
+          }
+        },
+      })
+    )
+  );
 }
-
-function aplicarTema(tema) {
-  document.documentElement.dataset.theme = tema;
-  botonTema.textContent = tema === 'dark' ? '☀️' : '🌙';
-}
-
-
 
 async function cargarVideojuegos() {
+  estado.textContent = 'Cargando catálogo de videojuegos...';
+  botonReintentar.hidden = true;
+  contenedor.replaceChildren();
 
-    estado.textContent = 'Cargando videojuegos...';
-
-    contenedor.replaceChildren();
-
-    try {
-
-        const datos = await obtenerVideojuegos();
-
-        if (!Array.isArray(datos)) {
-
-            throw new Error(
-                'La API no tiene el formato esperado'
-            );
-        }
-
-        videojuegos = datos;
-
-        // Limpiar las opciones anteriores
-        filtroGenero.replaceChildren(
-            new Option('Todos', 'todos')
-        );
-
-        const generos = [
-            ...new Set(
-                videojuegos.map(juego => juego.genero)
-            )
-        ];
-
-        generos.forEach(genero => {
-
-            const opcion = document.createElement('option');
-
-            opcion.value = genero;
-            opcion.textContent = genero;
-
-            filtroGenero.appendChild(opcion);
-        });
-
-        renderizarCatalogo();
-
-    } catch (error) {
-
-        console.error(
-            'No se pudo cargar el catálogo:',
-            error
-        );
-
-        estado.textContent =
-            'No fue posible cargar los videojuegos.';
-
-        await Swal.fire({
-            icon: 'error',
-            title: 'Error al cargar el catálogo',
-            text: 'Comprueba que PHP y MySQL estén funcionando.'
-        });
+  try {
+    const datos = await obtenerVideojuegos();
+    if (!Array.isArray(datos)) {
+      throw new Error('La respuesta del catálogo no tiene el formato esperado.');
     }
+
+    videojuegos = datos;
+
+    const seleccionPrevia = filtroGenero.value;
+    filtroGenero.replaceChildren(new Option('Todos los géneros', 'todos'));
+    const generos = [...new Set(videojuegos.map((j) => j.genero))].sort((a, b) =>
+      a.localeCompare(b, 'es')
+    );
+    generos.forEach((genero) => {
+      filtroGenero.appendChild(new Option(genero, genero));
+    });
+    if (generos.includes(seleccionPrevia)) {
+      filtroGenero.value = seleccionPrevia;
+    }
+
+    renderizarCatalogo();
+  } catch (error) {
+    estado.textContent = `⚠ ${error.message}`;
+    botonReintentar.hidden = false;
+  }
 }
 
+async function cargarNoticias() {
+  if (!listaNoticias || !estadoNoticias) return;
+  estadoNoticias.textContent = 'Cargando novedades...';
 
-buscador.addEventListener('input', renderizarCatalogo);
-filtroGenero.addEventListener('change', renderizarCatalogo);
-botonLimpiar.addEventListener('click', () => {
-  buscador.value = '';
-  filtroGenero.value = 'todos';
-  soloFavoritos = false;
-  botonFavoritos.setAttribute('aria-pressed', 'false');
+  try {
+    const noticias = await obtenerNoticias();
+    listaNoticias.replaceChildren();
+
+    if (!Array.isArray(noticias) || noticias.length === 0) {
+      estadoNoticias.textContent = 'No hay noticias publicadas por ahora.';
+      return;
+    }
+
+    estadoNoticias.textContent = '';
+    noticias.slice(0, 3).forEach((noticia) => {
+      const card = document.createElement('article');
+      card.className = 'noticia-card';
+
+      const img = document.createElement('img');
+      img.className = 'noticia-card__img';
+      img.src = resolverRuta(noticia.imagen);
+      img.alt = noticia.titulo;
+      img.loading = 'lazy';
+
+      const cat = document.createElement('span');
+      cat.className = 'noticia-card__cat';
+      cat.textContent = `${noticia.categoria} • ${formatearFecha(noticia.creado_en)}`;
+
+      const h3 = document.createElement('h3');
+      h3.textContent = noticia.titulo;
+
+      const p = document.createElement('p');
+      p.textContent = noticia.resumen;
+
+      card.append(img, cat, h3, p);
+
+      if (noticia.videojuego_id) {
+        const link = document.createElement('a');
+        link.href = `${urlPagina('pages/detalle.html')}?id=${encodeURIComponent(noticia.videojuego_id)}`;
+        link.className = 'btn-secundario';
+        link.textContent = `Ver ${noticia.videojuego_titulo || 'videojuego'}`;
+        card.appendChild(link);
+      }
+
+      listaNoticias.appendChild(card);
+    });
+  } catch {
+    estadoNoticias.textContent = 'No se pudieron cargar las noticias en este momento.';
+  }
+}
+
+buscador?.addEventListener('input', renderizarCatalogo);
+filtroGenero?.addEventListener('change', renderizarCatalogo);
+ordenCatalogo?.addEventListener('change', renderizarCatalogo);
+
+botonOfertas?.addEventListener('click', () => {
+  soloOfertas = !soloOfertas;
+  botonOfertas.setAttribute('aria-pressed', String(soloOfertas));
+  botonOfertas.textContent = soloOfertas ? '🔥 Solo ofertas (activo)' : '🔥 Solo ofertas';
   renderizarCatalogo();
 });
-botonFavoritos.addEventListener('click', () => {
+
+botonFavoritos?.addEventListener('click', () => {
   soloFavoritos = !soloFavoritos;
   botonFavoritos.setAttribute('aria-pressed', String(soloFavoritos));
   renderizarCatalogo();
 });
-botonReintentar.addEventListener('click', cargarVideojuegos);
-botonTema.addEventListener('click', async () => {
-  const temaActual = document.documentElement.dataset.theme || 'light';
-  const nuevoTema = temaActual === 'dark' ? 'light' : 'dark';
-  aplicarTema(nuevoTema);
-  try {
-    localStorage.setItem(CLAVE_TEMA, JSON.stringify(nuevoTema));
-  } catch (error) {
-    console.warn('No se pudo guardar el tema:', error);
-    await Swal.fire({
-      icon: 'warning',
-      title: 'No se guardó el tema',
-      text: 'El cambio solo se aplicará mientras esta página siga abierta.'
-    });
+
+botonLimpiar?.addEventListener('click', () => {
+  buscador.value = '';
+  filtroGenero.value = 'todos';
+  if (ordenCatalogo) ordenCatalogo.value = 'destacados';
+  soloFavoritos = false;
+  soloOfertas = false;
+  botonFavoritos?.setAttribute('aria-pressed', 'false');
+  if (botonOfertas) {
+    botonOfertas.setAttribute('aria-pressed', 'false');
+    botonOfertas.textContent = '🔥 Solo ofertas';
   }
+  renderizarCatalogo();
 });
 
-const temaGuardado = leerJSON(CLAVE_TEMA, 'light');
-aplicarTema(temaGuardado === 'dark' ? 'dark' : 'light');
-actualizarContador(obtenerFavoritos());
+botonReintentar?.addEventListener('click', cargarVideojuegos);
+document.addEventListener('tekhstore:compra', cargarVideojuegos);
+
+const params = new URLSearchParams(window.location.search);
+if (params.get('buscar') && buscador) {
+  buscador.value = params.get('buscar');
+}
+if (params.get('favoritos') === '1') {
+  soloFavoritos = true;
+  botonFavoritos?.setAttribute('aria-pressed', 'true');
+}
+
+inicializarLayout({ esCatalogo: true });
 cargarVideojuegos();
-
-
-const formularioVideojuego =
-    document.getElementById('form-videojuego');
-
-formularioVideojuego.addEventListener(
-    'submit',
-    async (evento) => {
-
-        // Evitar recargar la página
-        evento.preventDefault();
-
-        const datos = new FormData(formularioVideojuego);
-
-        const nuevoVideojuego = {
-            titulo: datos.get('titulo').trim(),
-            genero: datos.get('genero').trim(),
-            precio: Number(datos.get('precio')),
-            descripcion: datos.get('descripcion').trim(),
-            imagen: datos.get('imagen').trim()
-        };
-
-        const boton = formularioVideojuego.querySelector(
-            'button[type="submit"]'
-        );
-
-        boton.disabled = true;
-
-        try {
-
-            const respuesta = await fetch(URL_VIDEOJUEGOS, {
-                method: 'POST',
-
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-
-                body: JSON.stringify(nuevoVideojuego)
-            });
-
-            const resultado = await respuesta.json();
-
-            if (!respuesta.ok) {
-                throw new Error(
-                    resultado.error || 'Error al registrar.'
-                );
-            }
-
-            // Limpiar formulario
-            formularioVideojuego.reset();
-
-            // Restablecer filtros
-            buscador.value = '';
-            filtroGenero.value = 'todos';
-            soloFavoritos = false;
-
-            botonFavoritos.setAttribute(
-                'aria-pressed',
-                'false'
-            );
-
-            botonFavoritos.title = 'Ver favoritos';
-
-            // Actualizar catálogo sin recargar
-            const actualizado = await cargarVideojuegos();
-
-            await Swal.fire({
-                icon: actualizado ? 'success' : 'warning',
-                title: 'Videojuego registrado',
-                text: actualizado
-                    ? `${resultado.titulo} fue agregado correctamente.`
-                    : 'Se guardó el videojuego, pero no se pudo actualizar la lista.'
-            });
-
-        } catch (error) {
-
-            await Swal.fire({
-                icon: 'error',
-                title: 'No se pudo registrar',
-                text: error.message
-            });
-
-        } finally {
-
-            boton.disabled = false;
-        }
-    }
-);
+cargarNoticias();
